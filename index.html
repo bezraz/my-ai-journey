@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>המסע שלי עם AI</title>
 <meta name="description" content="ציר זמן אינטראקטיבי של יצירות ה-AI שלי, מהניסיונות הראשונים ב-2023 ועד סרטונים עם קול ב-2026, לצד התפתחות הכלים.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://bezraz.github.io/my-ai-journey/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="המסע שלי עם AI">
+<meta property="og:description" content="שלוש שנים של יצירות AI על ציר זמן אינטראקטיבי: הפרומפטים, הכלים, והדרך מהניסוי הראשון ועד סרטים עם קול.">
+<meta property="og:url" content="https://bezraz.github.io/my-ai-journey/">
+<meta property="og:image" content="https://bezraz.github.io/my-ai-journey/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="המסע שלי עם AI">
+<meta name="twitter:image" content="https://bezraz.github.io/my-ai-journey/og.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,11 +27,12 @@
     <p class="lead">שלוש שנים של יצירות, מהניסוי הראשון ועד סרט עם קול. כל תמונה כאן נוצרה בכלי AI, ולצדה הפרומפט שכתבתי. הציר מראה שני סיפורים במקביל: איך הכלים השתפרו, ואיך אני למדתי להשתמש בהם.</p>
     <div class="stats" id="stats"></div>
     <div class="featured" id="featured" aria-label="יצירות נבחרות"></div>
+    <div class="share" id="share"><span class="muted">לשתף:</span></div>
   </div>
 </header>
 
 <nav class="tabs" id="tabs">
-  <a href="#journey">המסע</a><a href="#chart">בקצב הזמן</a><a href="#compare">אז מול עכשיו</a><a href="#explore">כל היצירות</a>
+  <a href="#journey">המסע</a><a href="#chart">בקצב הזמן</a><a href="#compare">אז מול עכשיו</a><a href="#youtube">ביוטיוב</a><a href="#explore">כל היצירות</a>
 </nav>
 
 <main class="wrap">
@@ -50,6 +64,15 @@
       <label>כלי <select id="cmpE"></select></label>
     </div>
     <div class="cmp"><div id="cmpAout" class="grid small"></div><div id="cmpBout" class="grid small"></div></div>
+  </section>
+
+  <section id="youtube">
+    <h2>הספרייה בערוץ היוטיוב</h2>
+    <p class="muted">הסרטונים שיצרתי מהיצירות האלה, בערוץ שלי. <span id="ytcount"></span></p>
+    <div class="share" id="ytlinks"></div>
+    <div class="ytplayer" id="ytplayer"></div>
+    <div class="ytgrid" id="ytgrid"></div>
+    <button id="ytmore" class="btn">הצג עוד</button>
   </section>
 
   <section id="explore">

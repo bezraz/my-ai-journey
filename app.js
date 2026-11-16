@@ -16,14 +16,16 @@ const el = (tag, attrs = {}, kids = []) => {
 let D, shown = 0, filtered = [], colorOf = {};
 const PAGE = 120;
 
-Promise.all([fetch('data.json').then((r) => r.json()), fetch('milestones.json').then((r) => r.json())]).then(([d, ms]) => init(d, ms));
+Promise.all([fetch('data.json').then((r) => r.json()), fetch('milestones.json').then((r) => r.json()),
+  fetch('youtube.json').then((r) => r.json()).catch(() => ({videos: [], playlists: [], channel: {}}))]).then(([d, ms, yt]) => init(d, ms, yt));
 
-let MS = [];
+let MS = [], YT = {videos: [], playlists: [], channel: {}};
+const ytThumb = (v) => `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`, ytUrl = (v) => `https://www.youtube.com/watch?v=${v.id}`;
 const fmtDate = (d) => { const p = d.split('-'); return p.length === 3 ? `${+p[2]}.${+p[1]}.${p[0]}` : fmtMonth(d); };
 const inRange = (m, from, to) => m.d.slice(0, 7) >= from && m.d.slice(0, 7) <= to;
 
-function init(d, ms) {
-  D = d; MS = ms;
+function init(d, ms, yt) {
+  D = d; MS = ms; YT = yt;
   const top = Object.keys(D.engines).slice(0, 7);
   top.forEach((e, i) => colorOf[e] = PALETTE[i]);
   colorOf.other = '#8a8a8a';
@@ -34,7 +36,7 @@ function init(d, ms) {
   ].map(([b, s]) => el('div', {class: 'stat'}, [el('b', {text: b}), el('span', {text: s})])));
   renderPeriods(); renderBars(months, top); renderMilestones(); renderPromptLen(); initCompare(months); initExplore(months);
   $('#foot').textContent = `נבנה ${D.built.slice(0, 10)}. ${D.undated.toLocaleString('he')} יצירות בארכיון חסרות תאריך ולכן אינן מופיעות בציר הזמן.`;
-  renderFeatured(); openFromHash();
+  renderFeatured(); renderShare(); renderYouTube(); openFromHash();
   $('#lbx').onclick = closeLb; $('#lb').onclick = (e) => { if (e.target.id === 'lb') closeLb(); };
   $('#lbprev').onclick = () => stepLb(-1); $('#lbnext').onclick = () => stepLb(1);
   document.addEventListener('keydown', (e) => {
@@ -59,14 +61,38 @@ function renderPeriods() {
     const inP = MS.filter((m) => inRange(m, p.from, p.to));
     const msBox = inP.length ? el('div', {class: 'msrow'}, [el('b', {text: 'אבני דרך של הכלים בתקופה'}),
       ...inP.map((m) => el('span', {class: 'mschip', title: m.n, text: fmtDate(m.d) + ' · ' + m.t}))]) : null;
+    const vids = YT.videos.filter((v) => v.pl === 'AI Art' && v.d.slice(0, 7) >= p.from && v.d.slice(0, 7) <= p.to);
+    const ytBox = vids.length ? el('div', {class: 'ytrow'}, [el('b', {text: `בערוץ היוטיוב בתקופה (${vids.length})`}),
+      ...vids.slice(0, 8).map((v) => ytCard(v, true)),
+      vids.length > 8 ? el('a', {class: 'link', href: '#youtube', text: `עוד ${vids.length - 8} בספרייה`}) : null]) : null;
     box.append(el('article', {class: 'period'}, [
       el('h3', {text: p.title}), el('div', {class: 'dates', text: p.from + ' → ' + p.to}), msBox,
       el('div', {class: 'facts'}, [
         fact('כלים בתקופה', p.tools), fact('מה עשיתי', p.creator), fact('ציונים', p.scores),
         el('div', {}, [el('b', {text: 'מי אחראי להתקדמות'}), el('span', {class: 'badge ' + p.attribution, text: (D.axes[p.attribution] || p.attribution)}),
           el('div', {text: p.why_attr})]),
-      ]), strip]));
+      ]), strip, ytBox]));
   }
+}
+
+function ytCard(v, small) {
+  return el('a', {class: 'ytc' + (small ? ' sm' : ''), href: ytUrl(v), target: '_blank', rel: 'noopener', title: v.t}, [
+    el('img', {src: ytThumb(v), loading: 'lazy', alt: ''}), el('span', {class: 'ytt', text: v.t}), el('span', {class: 'ytd', text: fmtDate(v.d)})]);
+}
+let ytShown = 0;
+function renderYouTube() {
+  const box = $('#ytbox'); if (!YT.videos.length) { $('#youtube').hidden = true; return; }
+  const ai = YT.videos.filter((v) => v.pl === 'AI Art').sort((a, b) => b.d.localeCompare(a.d));
+  const ch = YT.channel, pls = YT.playlists;
+  $('#ytlinks').append(el('a', {class: 'btn inline', href: ch.url + '?sub_confirmation=1', target: '_blank', rel: 'noopener', text: 'לערוץ ולהרשמה'}),
+    ...pls.map((p) => el('a', {class: 'link', href: 'https://www.youtube.com/playlist?list=' + p.id, target: '_blank', rel: 'noopener', text: `${p.name} (${p.count} סרטונים)`})));
+  const ph = el('button', {class: 'ytplay', type: 'button'}, [el('img', {src: ytThumb(ai[0]), alt: ''}), el('span', {text: '▶ ניגון הפלייליסט AI Art'})]);
+  ph.onclick = () => ph.replaceWith(el('iframe', {src: `https://www.youtube-nocookie.com/embed/videoseries?list=${pls[0].id}&autoplay=1`, allow: 'autoplay; encrypted-media; picture-in-picture', allowfullscreen: '', title: 'AI Art'}));
+  $('#ytplayer').append(ph);
+  const grid = $('#ytgrid'), more = $('#ytmore');
+  const draw = () => { grid.append(...ai.slice(ytShown, ytShown + 24).map((v) => ytCard(v))); ytShown += 24; more.hidden = ytShown >= ai.length; };
+  more.onclick = draw; draw();
+  $('#ytcount').textContent = `${ai.length} סרטונים מתוך ${pls[0].count} בפלייליסט, מהחדש לישן`;
 }
 const fact = (t, v) => el('div', {}, [el('b', {text: t}), el('span', {text: v || '—'})]);
 
@@ -182,6 +208,15 @@ function showLb() {
 }
 function stepLb(d) { if (lbList.length > 1) { lbIdx = (lbIdx + d + lbList.length) % lbList.length; showLb(); } }
 function closeLb() { $('#lb').hidden = true; if (location.hash.startsWith('#w=')) history.replaceState(null, '', location.pathname); }
+
+function renderShare() {
+  const url = 'https://bezraz.github.io/my-ai-journey/', text = 'המסע שלי עם AI: ציר זמן אינטראקטיבי של היצירות שלי';
+  const links = [['וואטסאפ', 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url)],
+    ['פייסבוק', 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url)],
+    ['לינקדאין', 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url)],
+    ['X', 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url)]];
+  $('#share').append(...links.map(([n, h]) => el('a', {class: 'link', href: h, target: '_blank', rel: 'noopener', text: n})));
+}
 
 function renderFeatured() {
   const pool = D.items.filter((i) => i.sel && i.k === 'i' && i.d);
