@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המסע שלי עם AI</title>
+<meta name="description" content="ציר זמן אינטראקטיבי של יצירות ה-AI שלי, מהניסיונות הראשונים ב-2023 ועד סרטונים עם קול ב-2026, לצד התפתחות הכלים.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>המסע שלי עם AI</h1>
+    <p class="lead">שלוש שנים של יצירות, מהניסוי הראשון ועד סרט עם קול. כל תמונה כאן נוצרה בכלי AI, ולצדה הפרומפט שכתבתי. הציר מראה שני סיפורים במקביל: איך הכלים השתפרו, ואיך אני למדתי להשתמש בהם.</p>
+    <div class="stats" id="stats"></div>
+    <div class="featured" id="featured" aria-label="יצירות נבחרות"></div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <a href="#journey">המסע</a><a href="#chart">בקצב הזמן</a><a href="#compare">אז מול עכשיו</a><a href="#explore">כל היצירות</a>
+</nav>
+
+<main class="wrap">
+  <section id="journey">
+    <h2>שבע תקופות</h2>
+    <p class="muted">כל תקופה מציגה את הכלים שהיו זמינים, את מה ששיניתי בשיטת העבודה, ואת ההבחנה בין התקדמות של הכלי להתקדמות שלי.</p>
+    <div id="periods"></div>
+  </section>
+
+  <section id="chart">
+    <h2>כמה יצרתי, ובאיזה כלי</h2>
+    <p class="muted">יצירות לפי חודש וכלי. לחיצה על עמודה מסננת את "כל היצירות" לאותו חודש.</p>
+    <div class="legend" id="legend"></div>
+    <div class="chartbox"><svg id="bars" role="img" aria-label="יצירות לפי חודש וכלי"></svg></div>
+    <h3>אבני דרך של הכלים</h3>
+    <p class="muted">המספרים המסומנים על הגרף. התאריכים נבדקו מול מקורות ציבוריים; במקום שהמקורות חלוקים התאריך מסומן בקירוב.</p>
+    <ol class="mslist" id="mslist"></ol>
+    <h3>איך הפרומפטים גדלו</h3>
+    <p class="muted">חציון מספר המילים בפרומפט, לפי רבעון. מפרומפט של שתי מילים להנחיה מובנית עם דמויות, סגנון וטקסט.</p>
+    <div class="chartbox"><svg id="plen" role="img" aria-label="חציון אורך פרומפט לפי רבעון"></svg></div>
+  </section>
+
+  <section id="compare">
+    <h2>אז מול עכשיו</h2>
+    <p class="muted">בחרו שני חודשים, ואפשר גם כלי, וראו את היצירות הטובות ביותר מכל אחד.</p>
+    <div class="controls">
+      <label>אז <select id="cmpA"></select></label>
+      <label>עכשיו <select id="cmpB"></select></label>
+      <label>כלי <select id="cmpE"></select></label>
+    </div>
+    <div class="cmp"><div id="cmpAout" class="grid small"></div><div id="cmpBout" class="grid small"></div></div>
+  </section>
+
+  <section id="explore">
+    <h2>כל היצירות</h2>
+    <div class="controls">
+      <input id="q" type="search" placeholder="חיפוש בפרומפט (באנגלית)" aria-label="חיפוש בפרומפט">
+      <label>כלי <select id="fE"></select></label>
+      <label>חודש <select id="fM"></select></label>
+      <label>סוג <select id="fT"><option value="">הכול</option><option value="i">תמונות</option><option value="v">סרטונים</option></select></label>
+      <label class="chk"><input type="checkbox" id="fS"> רק נבחרות</label>
+      <span id="count" class="muted"></span>
+    </div>
+    <div id="grid" class="grid"></div>
+    <button id="more" class="btn">הצג עוד</button>
+  </section>
+</main>
+
+<footer class="wrap muted" id="foot"></footer>
+
+<div id="lb" class="lb" hidden role="dialog" aria-modal="true">
+  <button class="x" id="lbx" aria-label="סגירה">×</button>
+  <button class="nav next" id="lbnext" aria-label="הבאה">‹</button><button class="nav prev" id="lbprev" aria-label="הקודמת">›</button>
+  <span class="pos" id="lbpos"></span>
+  <div class="lbbody"><img id="lbimg" alt=""><div class="lbtxt" id="lbtxt"></div></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

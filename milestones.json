@@ -1,0 +1,17 @@
+[
+  {"d": "2023-10", "prec": "month", "e": "bing", "t": "DALL·E 3 מגיע ל-Bing Image Creator", "n": "לראשונה כלי חינמי שמבין פרומפט ארוך"},
+  {"d": "2023-12-20", "e": "midjourney", "t": "Midjourney V6", "n": "הבנת פרומפט טובה יותר ויכולת לכתוב טקסט בתוך התמונה"},
+  {"d": "2024-06-06", "e": "kling", "t": "Kling מתחיל להציע וידאו מטקסט", "n": "בשלב הראשון בגישת בטא בסין"},
+  {"d": "2024-07-30", "e": "midjourney", "t": "Midjourney V6.1", "n": "פנים ויד אנושית אמינות יותר", "src": "https://the-decoder.com/midjourney-releases-v6-1-model-which-is-faster-and-generally-more-beautiful/"},
+  {"d": "2024-08-21", "e": "ideogram", "t": "Ideogram 2.0", "n": "טקסט בתוך תמונה ברמה חדשה, אפליקציה ו-API", "src": "https://venturebeat.com/ai/hands-on-with-ideogram-2-0-the-ai-that-makes-text-look-incredible"},
+  {"d": "2024-12-09", "e": "sora", "t": "Sora נפתח לציבור", "n": "מוצר עצמאי ב-sora.com למנויי ChatGPT Plus ו-Pro"},
+  {"d": "2025-03-25", "e": "chatgpt", "t": "יצירת תמונות ב-GPT-4o", "n": "תמונות שנוצרות בתוך שיחה, עם עריכה חוזרת"},
+  {"d": "2025-03", "prec": "month", "e": "ideogram", "t": "Ideogram 3.0", "n": "סוף מרץ 2025 לערך"},
+  {"d": "2025-04-03", "e": "midjourney", "t": "Midjourney V7", "n": "המודל החדש הראשון בכמעט שנה", "src": "https://techcrunch.com/2025/04/03/midjourney-releases-its-first-new-ai-image-model-in-nearly-a-year/embed/"},
+  {"d": "2025-05-20", "e": "flow", "t": "Veo 3 ו-Flow של גוגל", "n": "וידאו עם קול מובנה, וכלי במאי שמחבר שוטים", "src": "https://en.wikipedia.org/wiki/Veo_(text-to-video_model)"},
+  {"d": "2025-08-26", "e": "gemini", "t": "Nano Banana (Gemini 2.5 Flash Image)", "n": "עריכת תמונה שמשמרת דמות מתמונה לתמונה"},
+  {"d": "2025-09-30", "e": "sora", "t": "Sora 2", "n": "סוף ספטמבר 2025; מקורות שונים נותנים תאריך מעט שונה"},
+  {"d": "2025-10-15", "e": "flow", "t": "Veo 3.1 ושדרוג Flow", "n": "עריכה בתוך Flow, וידאו ארוך יותר", "src": "https://blog.google/innovation-and-ai/products/veo-updates-flow/"},
+  {"d": "2025-11-20", "e": "gemini", "t": "Nano Banana Pro (Gemini 3 Pro Image)", "n": "המשך של Nano Banana ברמת דיוק גבוהה יותר"},
+  {"d": "2026-02-04", "e": "kling", "t": "Kling 3.0", "n": "הושק בפברואר, ובמרץ 2026 נפתח גלובלית", "src": "https://www.utusan.com.my/pr-newswire-en/2026/02/kling-ai-launches-3-0-model-ushering-in-an-era-where-everyone-can-be-a-director/"}
+]
